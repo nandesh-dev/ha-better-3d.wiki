@@ -64,6 +64,7 @@ scale:
   x: "1"                               # Expression<Number>
   y: "1"                               # Expression<Number>
   z: "1"                               # Expression<Number>
+visible: "true"                        # Expression<Boolean>
 ```
 
 ### GLB Model
@@ -82,6 +83,7 @@ scale:
   x: "1"                               # Expression<Number>
   y: "1"                               # Expression<Number>
   z: "1"                               # Expression<Number>
+visible: "true"                        # Expression<Boolean>
 ```
 
 ### Point Light
@@ -93,4 +95,5 @@ position:
   z: "10"                              # Expression<Number>
 intensity: "2000"                      # Expression<Number>
 color: Color.fromHEX("#ffffff")        # Expression<Color>
+visible: "true"                        # Expression<Boolean>
 ```
