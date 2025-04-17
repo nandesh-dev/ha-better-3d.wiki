@@ -1,5 +1,6 @@
-Say goodbye to flat dashboards; It's time to bridge the 3D world with our Home Assistant dashboards.
+<img align="right" width="200" src="https://raw.githubusercontent.com/nandesh-dev/ha-better-3d/main/assets/favicon.png">
 
+Say goodbye to flat dashboards; It's time to bridge the 3D world with our Home Assistant dashboards.  
 Introducing Better 3D Card, a fully customizable card that allows you add
 - [x] Custom 3D models
 - [x] Any Home Assistant and custom cards
