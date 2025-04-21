@@ -98,3 +98,11 @@ intensity: "2000"                               # Expression<Number>
 color: Color.fromHEX("#ffffff")                 # Expression<Color>
 visible: "true"                                 # Expression<Boolean>
 ```
+
+### Ambient Light
+```yaml
+type: light.ambient                             # String
+intensity: "1"                                  # Expression<Number>
+color: Color.fromHEX("#ffffff")                 # Expression<Color>
+visible: "true"                                 # Expression<Boolean>
+```
