@@ -1,3 +1,4 @@
+# Structure
 ```yaml
 type: custom:ha-better-3d
 active_scene: "\"primary_scene\""              # Expression<String>
@@ -7,8 +8,10 @@ scenes:
   secondary_scene:                             # Scene Config
     ...
 ```
+> [!NOTE]
+> Notice the weird quotes and the Expression type? You can find more info below the in [Expression Section](https://github.com/nandesh-dev/ha-better-3d/wiki/Configuration#expression).
 
-# Scene
+## Scene
 ```yaml
 active_camera: "\"primary_camera\""            # Expression<String>
 background_color:  Color.fromHEX("#eeeeee")    # Expression<Color>
@@ -24,9 +27,9 @@ objects:
     ...
 ```
 
-## Cameras
+### Cameras
 
-### Orbital Perspective Camera
+#### Orbital Perspective Camera
 
 ```yaml
 type: orbital.perspective                       # String
@@ -42,9 +45,9 @@ look_at:
   y: "0"                                        # Expression<Number>
   z: "0"                                        # Expression<Number>
 ```
-## Objects
+### Objects
 
-### Card
+#### Card
 ```yaml
 type: card                                      # String
 config:                                         # Card Config
@@ -68,7 +71,7 @@ scale:
 visible: "true"                                 # Expression<Boolean>
 ```
 
-### GLB Model
+#### GLB Model
 ```yaml
 type: model.glb                                 # String
 url: "\"/local/models/table.glb\""              # Expression<String>
@@ -87,7 +90,7 @@ scale:
 visible: "true"                                 # Expression<Boolean>
 ```
 
-### Point Light
+#### Point Light
 ```yaml
 type: light.point                               # String
 position:
@@ -99,10 +102,60 @@ color: Color.fromHEX("#ffffff")                 # Expression<Color>
 visible: "true"                                 # Expression<Boolean>
 ```
 
-### Ambient Light
+#### Ambient Light
 ```yaml
 type: light.ambient                             # String
 intensity: "1"                                  # Expression<Number>
 color: Color.fromHEX("#ffffff")                 # Expression<Color>
 visible: "true"                                 # Expression<Boolean>
 ```
+
+# Expression
+Expressions are simply [JavaScript evaluation expression](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_operators) which have access to Home Assistant entity states, object properties, camera properties and more so you can configure things just as you want.  
+
+**Why are there weird quotes around some values?**  
+
+Expressions of type string (written as Expression<String> in the docs) need to be treated as actual string values. If you write `"name"` in YAML, the quotes might get removed, and it will become just `name`, which is not valid. Strings must have quotes around them.  
+To make sure it's still treated as a string, you can add extra quotes. For example, both `'"name"'` and `"\"name\""` will be correctly understood as `"name"`.
+
+For colors, something like `Color.fromHEX("#FFFFFF")` works fine as is. You can also write it as a string like `"Color.fromHEX(\"#FFFFFF\")"`. In both cases, YAML only removes the outer quotes, so the expression will still work as expected.
+
+## Entities
+This object provides access to live entity states. These states can be found in the [developer tools states](https://my.home-assistant.io/redirect/developer_states/) page.
+| Expression | Value |
+|---|---|
+|Entities["fan.fan"]|"on"|
+|Entities["fan.fan.percentage"]|20|
+> [!TIP]
+> Notice that here "percentage" is an attribute but it can still be used in Better 3D as a nested state.
+```ts
+type Entities = { [name: string]: any }
+```
+
+## Camera
+This object provides the currently active camera's position and rotation.
+| Expression | Value |
+|---|---|
+|Camera.position.x|10|
+```ts
+type Camera = {
+   position: {
+     x: number
+     y: number
+     z: number
+   }
+   rotation: {
+     x: number
+     y: number
+     z: number
+   }
+}
+```
+
+## Self
+This provides object's own properties, these can change depending on the type of object. Most common once are position, rotation, color, etc.
+> [!WARNING]
+> This feature is still in development and requires more documentation.
+
+## Math
+This object is just the standard [JavaScript Math module](https://www.w3schools.com/js/js_math.asp).
