@@ -14,7 +14,7 @@ scenes:
 ## Scene
 ```yaml
 active_camera: "\"primary_camera\""            # Expression<String>
-background_color:  Color.fromHEX("#eeeeee")    # Expression<Color>
+background_color:  new Color("#eeeeee")        # Expression<Color>
 cameras:
   primary_camera: ...                          # Camera Config
   secondary_camera: ...
@@ -98,7 +98,7 @@ position:
   y: "4"                                        # Expression<Number>
   z: "10"                                       # Expression<Number>
 intensity: "2000"                               # Expression<Number>
-color: Color.fromHEX("#ffffff")                 # Expression<Color>
+color: new Color("#ffffff")                 # Expression<Color>
 visible: "true"                                 # Expression<Boolean>
 ```
 
@@ -106,7 +106,7 @@ visible: "true"                                 # Expression<Boolean>
 ```yaml
 type: light.ambient                             # String
 intensity: "1"                                  # Expression<Number>
-color: Color.fromHEX("#ffffff")                 # Expression<Color>
+color: new Color("#ffffff")                 # Expression<Color>
 visible: "true"                                 # Expression<Boolean>
 ```
 
@@ -118,7 +118,7 @@ Expressions are simply [JavaScript evaluation expression](https://developer.mozi
 Expressions of type string (written as Expression<String> in the docs) need to be treated as actual string values. If you write `"name"` in YAML, the quotes might get removed, and it will become just `name`, which is not valid. Strings must have quotes around them.  
 To make sure it's still treated as a string, you can add extra quotes. For example, both `'"name"'` and `"\"name\""` will be correctly understood as `"name"`.
 
-For colors, something like `Color.fromHEX("#FFFFFF")` works fine as is. You can also write it as a string like `"Color.fromHEX(\"#FFFFFF\")"`. In both cases, YAML only removes the outer quotes, so the expression will still work as expected.
+For colors, something like `new Color("#FFFFFF")` works fine as is. You can also write it as a string like `"new Color(\"#FFFFFF\")"`. In both cases, YAML only removes the outer quotes, so the expression will still work as expected.
 
 ## Entities
 This object provides access to live entity states. These states can be found in the [developer tools states](https://my.home-assistant.io/redirect/developer_states/) page.
@@ -159,3 +159,18 @@ This provides object's own properties, these can change depending on the type of
 
 ## Math
 This object is just the standard [JavaScript Math module](https://www.w3schools.com/js/js_math.asp).
+
+## Color
+This is the [Color](https://threejs.org/docs/#api/en/math/Color) class provided by [ThreeJS](https://threejs.org/). An example is given below.  
+```yaml
+point_light:
+  type: light.point
+    position:
+      x: "-15"
+      "y": "20"
+      z: "10"
+    intensity: Entities['light.lamp.brightness']*20
+    color: new Color(...Entities["light.lamp.rgb_color"].map(a=>a/255))
+    visible: Entities['light.lamp']
+```
+The example assumes the `light.lamp` entity has the `rgb_color` and `brightness` properties, these can be found in the Home Assistant [developer tools states](https://my.home-assistant.io/redirect/developer_states/) page. The `...` operator spreads the rgb values, `.map(a=>a/255)` divides all the values by 255 (`Color` class requires value between 0 to 1 while Home Assistant gives value in range 0 to 255). 
