@@ -171,6 +171,6 @@ point_light:
       z: "10"
     intensity: Entities['light.lamp.brightness']*20
     color: new Color(...Entities["light.lamp.rgb_color"].map(a=>a/255))
-    visible: Entities['light.lamp']
+    visible: Entities['light.lamp'] == "on"
 ```
 The example assumes the `light.lamp` entity has the `rgb_color` and `brightness` properties, these can be found in the Home Assistant [developer tools states](https://my.home-assistant.io/redirect/developer_states/) page. The `...` operator spreads the rgb values, `.map(a=>a/255)` divides all the values by 255 (`Color` class requires value between 0 to 1 while Home Assistant gives value in range 0 to 255). 
