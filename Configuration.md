@@ -47,9 +47,33 @@ look_at:
 ```
 ### Objects
 
-#### Card
+#### 2D Card
 ```yaml
-type: card                                      # String
+type: card.2d                                   # String
+config:                                         # Card Config
+  type: picture
+  image: https://raw.githubusercontent.com/nandesh-dev/ha-better-3d/main/assets/favicon.png
+size:
+  height: "\"auto\""                            # Expression<CSS Height>
+  width: "\"auto\""                             # Expression<CSS Width>
+position:
+  x: "0"                                        # Expression<Number>
+  y: "0"                                        # Expression<Number>
+  z: "0"                                        # Expression<Number>
+rotation:
+  x: "0"                                        # Expression<Number>
+  y: "Math.PI / 2"                              # Expression<Number>
+  z: "0"                                        # Expression<Number>
+scale:
+  x: "1"                                        # Expression<Number>
+  y: "1"                                        # Expression<Number>
+  z: "1"                                        # Expression<Number>
+visible: "true"                                 # Expression<Boolean>
+```
+
+#### 3D Card
+```yaml
+type: card.3d                                   # String
 config:                                         # Card Config
   type: picture
   image: https://raw.githubusercontent.com/nandesh-dev/ha-better-3d/main/assets/favicon.png
@@ -98,7 +122,7 @@ position:
   y: "4"                                        # Expression<Number>
   z: "10"                                       # Expression<Number>
 intensity: "2000"                               # Expression<Number>
-color: new Color("#ffffff")                 # Expression<Color>
+color: new Color("#ffffff")                     # Expression<Color>
 visible: "true"                                 # Expression<Boolean>
 ```
 
@@ -106,7 +130,7 @@ visible: "true"                                 # Expression<Boolean>
 ```yaml
 type: light.ambient                             # String
 intensity: "1"                                  # Expression<Number>
-color: new Color("#ffffff")                 # Expression<Color>
+color: new Color("#ffffff")                     # Expression<Color>
 visible: "true"                                 # Expression<Boolean>
 ```
 
