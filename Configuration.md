@@ -65,9 +65,8 @@ rotation:
   y: "Math.PI / 2"                              # Expression<Number>
   z: "0"                                        # Expression<Number>
 scale:
-  x: "1"                                        # Expression<Number>
-  y: "1"                                        # Expression<Number>
-  z: "1"                                        # Expression<Number>
+  height: "1"                                   # Expression<Number>
+  width: "1"                                    # Expression<Number>
 visible: "true"                                 # Expression<Boolean>
 ```
 
@@ -89,9 +88,8 @@ rotation:
   y: "Math.PI / 2"                              # Expression<Number>
   z: "0"                                        # Expression<Number>
 scale:
-  x: "1"                                        # Expression<Number>
-  y: "1"                                        # Expression<Number>
-  z: "1"                                        # Expression<Number>
+  height: "1"                                   # Expression<Number>
+  width: "1"                                    # Expression<Number>
 visible: "true"                                 # Expression<Boolean>
 ```
 
